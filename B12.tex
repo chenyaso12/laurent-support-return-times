@@ -1,0 +1,924 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\ord}{\operatorname{ord}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Sharp bounds and return times for Laurent support\\[3pt]
+in a polynomial parameter}
+\par\medskip\normalsize Pengcheng Chen\par\smallskip 30 December 2026
+\end{center}
+\begin{abstract}
+Let $U$ be a monic polynomial of degree $r\ge2$ whose root
+multiplicities have greatest common divisor one. Expand
+$Q\in\C[T]\setminus\C[U]$ at infinity in $Z=U(T)^{1/r}$.
+Among the exponents outside $r\Z$ with nonzero coefficient,
+the $(k+1)$st largest is at least $1-kr$. Equality identifies
+the remaining exponents outside $r\Z$ with a translate of those
+of the inverse $T(Z)$. Two equalities force eventual periodicity
+of the support. A positive return of the inverse has least time
+equal to the number of distinct finite critical values. We classify
+all polynomials admitting such a return. The three families are
+$(T-b)^r+c$ with $c\ne0$, scaled Chebyshev polynomials with
+an affine change of variable, and $(T-b)^r+a(T-b)$ with $a\ne0$. For a returning inverse with at least
+three finite critical values, the tree of local transpositions
+for rotation-compatible radial loops is a star. In degree $r\ge3$
+the possible least times are $1,2,r-1$. In degree two only time
+one occurs.
+\end{abstract}
+
+\section{The bound and the return law}
+Let $U\in\C[T]$ be monic of degree $r\ge2$. Assume that the gcd of
+the multiplicities of its distinct roots is one. To make this
+normalization for any nonconstant polynomial $P$, write
+$P/\lc(P)=U^e$ with $e$ the gcd of its root multiplicities and $U$
+monic. Then $(P/\lc(P))^{1/\deg P}=U^{1/r}$ with both formal roots
+chosen to start with $T$. The degree $r$, the excluded exponents
+and the condition $Q\notin\C[U]$ all refer to the normalized $U$.
+When $r=1$ the whole polynomial ring is
+$\C[U]$.
+
+Write $Z=U(T)^{1/r}=T+O(1)$ and let $T=T(Z)$ be the inverse
+Laurent series. It exists by formal inversion of $1/Z$ in $1/T$.
+For $Q\in\C[T]\setminus\C[U]$ define $j_1(Q)>j_2(Q)>\cdots$
+to be the decreasing list of integers $j\notin r\Z$ for which
+$[Z^j]Q(T(Z))\ne0$. The same notation for $Q=T$ refers to the
+inverse series itself. Set
+\[
+ \calS_Q=\{k\in\Z_{\ge0}:j_{k+1}(Q)=1-kr\}.
+\]
+Call $k\in\calS_Q$ a \emph{hit} and a positive member of $\calS_T$
+a \emph{return}. Periodicity below refers to the positions of nonzero
+coefficients. The coefficient values need not repeat.
+
+\begin{theorem}\label{law}
+The list is infinite. For every integer $k\ge0$ we have the sharp bound
+\begin{equation}\label{bound}
+ j_{k+1}(Q)\ge1-kr .
+\end{equation}
+If $k\in\calS_Q$, then
+\begin{equation}\label{reset}
+ j_{k+i}(Q)+kr=j_i(T)\qquad(i\ge1).
+\end{equation}
+Either $\calS_T=\{0\}$ or $\calS_T=h\Z_{\ge0}$ for some $h\ge1$.
+If $\calS_Q$ is nonempty then
+$\calS_Q=\min(\calS_Q)+\calS_T$.
+Consequently, if $\calS_Q$ contains two distinct indices, the support
+of $Q(T(Z))$ is, up to finitely many terms, a union of $h$ distinct
+progressions of step $-rh$. Its least eventual period towards negative exponents
+is $rh$. In particular
+\[
+ \lim_{N\to\infty}
+ \frac{\#\{1\le m\le N:[Z^{-m}]Q(T(Z))\ne0\}}{N}=\frac1r
+\]
+in this case.
+\end{theorem}
+
+\begin{proof}
+For $i\ge1$ a polynomial in $T$ has no nonzero coefficient at
+$-ir$. Indeed, $Q\,d(U^i)$ is the differential of a polynomial.
+Its coefficient at $Z^{-1}dZ$ is $ir[Z^{-ir}]Q$ and is zero.
+
+The polynomial $X^r-U(T)$ is irreducible over $\C(T)$.
+A monic factor of degree $0<b<r$ would have constant coefficient
+a nonzero constant times $Z^b$, since the roots are $\omega Z$
+with $\omega^r=1$. If $Z^b$ were rational, its $r$th power
+would give $r\mid b\,\ord_\alpha U$ at each finite root $\alpha$.
+The gcd assumption gives $r\mid b$. Hence $1,Z,\ldots,Z^{r-1}$
+are independent over $\C(T)$. If the list were finite, so would
+be the full Laurent expansion by the preceding residue argument.
+Group it as $\sum_{i=0}^{r-1}Z^i R_i(U)$ with Laurent
+polynomials $R_i$. Independence kills all terms except $R_0$,
+which is polynomial by the first paragraph. Thus the list is
+infinite for $Q\notin\C[U]$.
+
+For any integer $b\notin r\Z$ and polynomial $F$ define
+\[
+ \mathcal L_b F=UF-(1+b/r)\int F\,dU .
+\]
+The integration constant is immaterial modulo $\C[U]$.
+No logarithmic term occurs, since $[Z^{-r}]F=0$.
+Away from multiples of $r$, the map moves the term at $j$ to $j+r$
+with multiplier
+\begin{equation}\label{shift}
+ \frac{j-b}{j+r}.
+\end{equation}
+It kills exactly one such exponent when $b$ occurs. It preserves
+$\C[U]$. Begin with $F_0=Q$ and successively set
+$F_{k+1}=\mathcal L_{j_1(F_k)}F_k$. Then
+$j_i(F_k)=j_{k+i}(Q)+kr$ for every $i\ge1$.
+After removing all terms with exponents in $r\Z_{\ge0}$, which
+amounts to subtracting a polynomial in $U$, the remaining
+polynomial is nonzero and has degree $j_1(F_k)\ge1$.
+This proves \eqref{bound}. For $Q=T$ and $U=T^r+1$ the expansion
+$T(Z)=Z(1-Z^{-r})^{1/r}$ attains it for every $k$ simultaneously. Equality means precisely
+$F_k=cT+H(U)$ with $c\ne0$. Its list is that of $T$,
+proving \eqref{reset}.
+
+In particular $k\in\calS_Q$ implies
+$k+n\in\calS_Q$ if and only if $n\in\calS_T$, for every $n\ge0$.
+Now $0\in\calS_T$. If this set has a least positive element $h$,
+division with remainder gives $\calS_T=h\Z_{\ge0}$.
+The assertion about $\calS_Q$ follows. When such an $h$ exists,
+$j_{i+h}(T)=j_i(T)-hr$ gives exactly $h$ progressions, since
+$1=j_1(T)>\cdots>j_h(T)>1-hr$. Relation \eqref{reset} transfers
+them to the tail for $Q$. Their total density is $h/(hr)$.
+
+To check minimality, an eventual period $p>0$ in the exponents
+would give $q=p/r$ occupied positions per period by the density
+just computed. In particular $q$ is an integer. By \eqref{reset},
+$j_{i+q}(T)=j_i(T)-p$ for all large $i$. Take $i=1+nh$ and
+cancel the $n$ known shifts by $hr$. This gives
+$j_{q+1}(T)=1-qr$, so $h\mid q$.
+\end{proof}
+
+\paragraph{A bound without any equality assumption.}
+Let $N\ge0$ be an integer and $b$ the number of strictly positive exponents in the list
+for $Q$. By \eqref{bound} the number of nonzero negative coefficients
+down to and including $-N$ is at least
+\[
+ \max\bigl\{0,\ 1+\lfloor(N+1)/r\rfloor-b\bigr\}.
+\]
+In particular the lower density is at least $1/r$.
+The converse from this density to a hit fails for general $Q$.
+For $U=T^r+1$ and $Q=T^{r+1}$ the expansion
+\[
+ Z^{r+1}(1-Z^{-r})^{1+1/r}
+\]
+has all its binomial coefficients nonzero. Thus $j_{k+1}=r+1-kr$
+and $\calS_Q$ is empty despite density $1/r$.
+
+\paragraph{Related bounds.}
+Dutter~\cite[Theorem~2.1]{Dutter} bounds the positions of nonzero
+Taylor coefficients using the poles of a function and the ramification
+of the local coordinate on a curve. Here subtract the terms of
+exponent in $r\Z$ from $Q(T(Z))$, leaving a polynomial $\widetilde Q$
+in $T$. For $x=1/Z$ and $b_0=j_1(Q)$ the Taylor exponents of
+$x^{b_0}\widetilde Q(T)$ are $b_0-j_{k+1}(Q)$, bounded above by
+$b_0-1+kr$ by \eqref{bound}. Puiseux expansions of polynomial
+composites with inverse branches also occur in the polynomial moment
+problem~\cite[Section~4.2]{PM}.
+
+A general density statement follows from Bell, Chen and
+Hossain~\cite[Theorem~1.4]{BCH}. The Taylor series above is algebraic,
+hence D-finite since its derivatives lie in a finite extension of
+$\C(x)$. Its coefficients lie in the characteristic-zero field
+generated over $\mathbb Q$ by the finitely many coefficients of $U$
+and $Q$. For the trivial multiplicative group $G=\{1\}$, the cited
+theorem applies to membership both in $G\cup\{0\}$ and in $G$.
+Each index set agrees with an eventually periodic set outside a
+set of upper Banach density zero. Their difference is the zero set,
+with exceptional set contained in the union of the two exceptional
+sets. Taking the complement and undoing the finite shift shows that
+the support has a rational natural density. Theorem~\ref{law} gives the exact eventual period
+when there are two hits.
+
+\section{Consequences at critical points}
+\begin{proposition}\label{crit}
+If $k\in\calS_Q$, there is a constant $c=c_{Q,k}\ne0$ such that
+\[
+ U^k Q'\equiv c\pmod{U'} .
+\]
+If $k>0$ this requires $U$ to be squarefree. Suppose
+$h\in\calS_T$ is positive and put $\lambda_i=j_i(T)$,
+$1\le i\le h$. All finite critical values $v$ satisfy $v^h=c_{T,h}$.
+All finite critical points have the same ramification index $e_0\ge2$, given by
+\begin{equation}\label{ram}
+ \frac1{e_0}=\frac{h-1}{2}+\frac{\lambda_1+\cdots+\lambda_h}{rh}.
+\end{equation}
+Here ramification index means the order of $U(T)-U(\alpha)$
+at the critical point $\alpha$. If $e_0>2$, then
+$U=(T-\alpha)^r+\gamma$ for some $\alpha\in\C$, $\gamma\ne0$.
+\end{proposition}
+
+\begin{proof}
+Differentiation with respect to $T$ gives
+$(\mathcal L_b F)'=UF'-(b/r)U'F$.
+Iterating modulo $U'$ and using $F_k=cT+H(U)$ proves the congruence.
+In particular $U$ and $U'$ have no common root when $k>0$.
+For $Q=T$ and $k=h$ this gives $v^h=c_{T,h}$. Write $c=c_{T,h}$
+for the rest of this proof.
+
+Write $t=U(T)=Z^r$, $\beta=[Z^0]T(Z)$ and $f=T-\beta$.
+The series for $f$ has no exponents in $r\Z$ by the residue argument
+and its leading degree. Work in $\C(T)$ with
+$D=d/dt=(U')^{-1}d/dT$ and $\Theta=tD$.
+Applying $h$ successive eliminations to $f$ gives $cf+H_1(t)$.
+Indeed subtracting $\beta$ only changes the result by a polynomial
+in $t$. The $i$th index removed is $b_i=\lambda_i+(i-1)r$.
+Since
+\[
+ D\mathcal L_b F=(\Theta-b/r)F,\qquad
+ D^{i-1}\Theta=(\Theta+i-1)D^{i-1},
+\]
+we have $D^i\mathcal L_{b_i}F=(\Theta-\lambda_i/r)D^{i-1}F$.
+Applying this identity successively yields
+\begin{equation}\label{ode}
+ cD^h f=\prod_{i=1}^h(\Theta-\lambda_i/r)\,f .
+\end{equation}
+Indeed $D^hH_1$ contributes only integer powers of $t$, whereas
+the other expressions have only noninteger powers, so $D^hH_1=0$.
+Equality of the expansions at infinity gives an identity in $\C(T)$,
+valid on every local inverse branch.
+
+The two highest derivative terms after moving the left side
+to the right are
+\[
+ (t^h-c)D^h f
+  +\left(\binom h2-\sum_i\lambda_i/r\right)t^{h-1}D^{h-1} f.
+\]
+For $h=1$ this is the entire equation. Put $s=t-v$ at the value
+$v=U(\alpha)$ of a critical point and write the local inverse as
+\[
+ f=\alpha-\beta+a_1s^\delta+a_2s^{2\delta}+\cdots,\qquad
+ \delta=1/e_\alpha,\quad a_1\ne0.
+\]
+One obtains the expansion by taking an $e_\alpha$th root of $U-v$
+locally and reverting a series with nonzero linear coefficient.
+Since $v\ne0$ and $v^h=c$, the coefficient of $D^h$ vanishes simply.
+The operator $\prod_i(\Theta-\lambda_i/r)-cD^h$ therefore lowers
+exponents by at most $h-1$. On $s^q$ the coefficient at $s^{q-h+1}$ is
+\[
+ I(q)=v^{h-1}\prod_{j=0}^{h-2}(q-j)
+ \left[h(q-h+1)+\binom h2-\frac1r\sum_i\lambda_i\right]
+\]
+with an empty product for $h=1$. For a term of the inverse with $0<q<1$, no other term
+can contribute at this exponent. Lower powers
+have a different fractional part, and higher powers cannot drop
+far enough. Hence $a_1 I(\delta)=0$. The prefactor
+is nonzero for $0<q<1$, so solving the linear equation in brackets
+gives \eqref{ram} independently of $\alpha$.
+
+Now suppose $e=e_0>2$. Then $2\delta\in(0,1)$ and $I(2\delta)\ne0$,
+so $a_2=0$ at every critical point. Write
+$U(\alpha+x)-v=A x^e+B x^{e+1}+O(x^{e+2})$.
+Substitution at $s^{1+\delta}$ gives
+$eA a_1^{e-1}a_2+B a_1^{e+1}=0$, hence $B=0$.
+Let $R$ be the monic polynomial having a simple zero at each distinct
+critical point and no other zeros. Then $U'=rR^{e-1}$, and the
+coefficient of $x^e$ in $U'(\alpha+x)$ gives
+\[
+ 0=(e+1)B=\frac{r(e-1)}2 R'(\alpha)^{e-2} R''(\alpha).
+\]
+Thus $R$ divides $R''$, forcing $R''=0$. Since $R$ is nonconstant,
+it is linear. Integration gives $U=(T-\alpha)^r+v$, as asserted.
+\end{proof}
+
+\paragraph{A limitation of the critical-value test.}
+Take $U=T^5-\tfrac{10}3 T^3+5T$. The polynomial
+$\tfrac3{16}(U+8/3)$ occurs in Bauer, Catanese and
+Grunewald~\cite[Proposition~4.3(ii)]{BCG}. Here $U'=5(T^2-1)^2$ and
+$U(\pm1)=\pm8/3$. Thus $U^2\equiv64/9\bmod U'$ and both critical
+points have index three. There is no return by Proposition~\ref{crit},
+since this polynomial has two distinct critical points.
+
+\section{Least return time one or two}
+
+Write $\mathcal T_r$ for the Chebyshev polynomial specified by
+$\mathcal T_r((w+w^{-1})/2)=(w^r+w^{-r})/2$.
+
+\begin{theorem}\label{classify}
+Under the normalization of Section~1 the following hold.
+\begin{enumerate}
+\item The least positive element of $\calS_T$ is one exactly when
+\[
+ U(T)=(T-\beta)^r+\gamma,\qquad \gamma\ne0 .
+\]
+\item The least positive element is two exactly when $r\ge3$ and
+\[
+ U(T)=A\,\mathcal T_r(BT+C),\qquad AB\ne0
+\]
+with monic leading term. In this case the two finite critical
+values are opposite. No additive shift of the range is allowed
+in this formula.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a return at one, Proposition~\ref{crit} gives just one critical value $\gamma\ne0$.
+If $U-\gamma$ has $s$ distinct roots then their contribution to the
+degree of $U'$ is $r-s$. This must be $r-1$, hence $s=1$.
+Conversely the displayed form gives
+$T=\beta+Z(1-\gamma Z^{-r})^{1/r}$. Its nonconstant exponents
+are all $1-kr$, $k\ge0$, with nonzero coefficients.
+
+Suppose the least positive return is two. The finite critical values
+belong to $\{v,-v\}$ for $v^2=c_{T,2}\ne0$. A single value would
+give the previous case, so both occur and $r\ge3$.
+Proposition~\ref{crit} now forces all finite critical points to be
+simple zeros of $U'$. This is the classical Chebyshev criterion
+after rescaling the range~\cite[Theorem~4.1]{BCG}.
+We give a direct proof to keep track of the normalization.
+
+Each of the $r-1$ critical points is a double zero of $U^2-v^2$.
+There are exactly two remaining simple zeros $u_1\ne u_2$,
+since any further multiple zero would be critical. Comparing leading terms gives
+\[
+ r^2(U^2-v^2)=(T-u_1)(T-u_2)(U')^2.
+\]
+Set $x=(2T-u_1-u_2)/(u_2-u_1)$ and $P(x)=U(T)/v$.
+Then $(x^2-1)(P')^2=r^2(P^2-1)$. Differentiate and cancel $2P'$ to get
+\[
+ (x^2-1)P''+xP'-r^2 P=0 .
+\]
+The defining Laurent identity for $\mathcal T_r$ gives this
+equation by differentiation. Polynomial solutions of degree $r$
+are unique up to scaling since the leading term in degree $j<r$
+has multiplier $j^2-r^2\ne0$. As $P(1)=\pm1$ we get
+$P=\pm\mathcal T_r$.
+
+Conversely let $U=A\mathcal T_r(BT+C)$ be monic, $r\ge3$.
+Take the square root below with leading term $Z^r/A$ and choose
+\[
+ W=\left(\frac{Z^r}A+\sqrt{\frac{Z^{2r}}{A^2}-1}\right)^{1/r}
+   =2B Z\left(1-\frac{A^2}{4r}Z^{-2r}+O(Z^{-4r})\right),
+\]
+where $A\,2^{r-1}B^r=1$. Then
+$T=-C/B+(W+W^{-1})/(2B)$. The first three exponents outside
+$r\Z$ are $1,-1,1-2r$, with coefficients $1,1/(4B^2),-A^2/(4r)$,
+respectively.
+Since $-1>1-r$, the least positive return is two. Adding a nonzero
+constant to $U$ would shift the two critical values away from
+a pair with sum zero.
+\end{proof}
+
+\section{Every positive integer occurs as a least return time}
+\begin{proposition}\label{cycle}
+Let $U=T^r+aT$ with $a\in\C^\times$, and set $h=r-1$.
+For $1\le q\le h$ and $k\ge0$,
+\[
+ j_{k+1}(T^q)=1+((q-1+k)\bmod h)-kr,\qquad
+ \calS_{T^q}=\{k\in\Z_{\ge0}:k+q\equiv1\pmod h\},
+\]
+where the remainder belongs to $\{0,\ldots,h-1\}$.
+In particular the least return of the inverse is $r-1$.
+\end{proposition}
+\begin{proof}
+The roots of $U$ are simple. Work in the vector space
+$\C[T]/\C[U]$, writing $[F]$ for a class.
+Each elimination operator induces a linear map on this space.
+Since $j_1(T^q)=q$, direct integration gives
+\[
+ [\mathcal L_q T^q]=\frac{a q(r-1)}{r(q+1)}[T^{q+1}].
+\]
+For $q=h$ the last class is $[T^r]=-a[T]$.
+Thus at every step the next polynomial is, modulo $\C[U]$, a
+nonzero multiple of the next monomial in the cycle
+$T,T^2,\ldots,T^h,T$. This includes the one-term cycle for $r=2$.
+Starting with $T^q$ gives $j_1(F_k)=1+((q-1+k)\bmod h)$.
+The identity $j_1(F_k)=j_{k+1}(T^q)+kr$ proves both formulas.
+\end{proof}
+
+\section{Counting critical values and testing for a return}
+\label{sec:count}
+\begin{theorem}\label{count}
+Let $s$ be the number of distinct finite critical values of $U$.
+If the inverse has a positive return, its least positive return is $s$.
+In particular $s\le r-1$, and a positive return exists exactly when
+\[
+                       j_{s+1}(T)=1-rs .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $h$ be the least positive return. The case $s=1$ follows
+from Theorem~\ref{classify}, since the unique critical value is
+nonzero by Proposition~\ref{crit} and the fibre count at the start
+of the proof of Theorem~\ref{classify} gives the power case.
+Suppose $s>1$. By Proposition~\ref{crit}
+the $r-1$ finite critical points are simple zeros of $U'$.
+The set $V$ of their values lies in $\{v:v^h=c\}$ for a fixed
+$c\ne0$. In particular $s\le h$.
+
+Use centered coordinates $P(z)=U(z+\beta)$ with
+$\beta=[Z^0]T(Z)$. Comparing the coefficients of $Z^{r-1}$ in
+$U(T(Z))=Z^r$ gives $[z^{r-1}]P=0$. Thus the $r$ branches $z_i$
+of $P(z_i)=t$ sum to zero. They all satisfy \eqref{ode}.
+Work with their complex span $E$ as analytic germs at a common
+regular base point $t_*$ of sufficiently large modulus. All inverse
+expansions converge by local analytic inversion, using a square root
+at a simple critical point and inverting $1/Z$ in $1/T$ at infinity.
+
+\paragraph{One line of differences per value.}
+Near a critical value $v$, the difference of the two branches at
+each critical point over $v$ is a series in odd powers of
+$(t-v)^{1/2}$ with nonzero first coefficient. All these differences
+are proportional. Indeed, cancel the first terms of two such
+solutions of \eqref{ode}. If a nonzero remainder began at a
+half-integer $q\ge3/2$, the coefficient at exponent $q-h+1$
+would be its leading coefficient times $I(q)$ from the proof
+of Proposition~\ref{crit}. The only nonintegral root of $I$ is
+$1/2$ by \eqref{ram}. This is a contradiction. The same argument
+works for any two such differences solving the same equation
+near $v$, even if they come from different inverse functions.
+
+Choose a generating system of loops around the $s$ punctures of
+$\C\setminus V$, each based by a path to a small circle. One may
+obtain these generators by cutting along disjoint arcs from the
+punctures to infinity. The resulting permutations $\sigma_v$ are
+products of disjoint transpositions, one for each critical point
+over $v$. We use the same symbol for a loop's action on the germs.
+The group $G$ they generate is transitive because the preimage of the
+punctured plane under $P$ is the plane minus a finite set, and
+a path upstairs joining two points in one fibre projects to a loop.
+It follows that the graph of all the transpositions is connected.
+There are exactly $r-1$ transpositions in total, counted with
+multiplicity. We do not assume that individual transpositions
+in these products belong to $G$. On the generators $z_i$ of $E$, the map
+$\sigma_v-1$ gives precisely the edge differences over $v$, up to
+sign, and zero on fixed branches. Its image is the one line proved
+above, transported to the base point. By connectivity, sums along
+paths give all differences $z_i-z_j$. Since
+$z_i=r^{-1}\sum_j(z_i-z_j)$, we have
+\begin{equation}\label{edge-span}
+             E=\sum_{v\in V}(\sigma_v-1)E,\qquad \dim E\le s .
+\end{equation}
+
+\paragraph{A common projection at infinity.}
+Here is a direct way to compare two branch spans. For $v,w\in V$
+put $\rho=w/v$, so $\rho^h=1$. Alongside $E$ take the span
+$E_\rho$ of the branches of $P(y)=\rho t$. These rotated branches
+also satisfy \eqref{ode}, since $\Theta$ commutes with rotation
+and $D^h$ acquires the factor $\rho^h$. Both collections have a
+colliding pair above $t=v$. On a common slit disc the two pair
+differences are proportional by the indicial calculation. Continue
+this identity along one path in
+$\Omega=\C\setminus(V\cup\rho^{-1}V)$ to $t_*$. We continue the
+algebraic inverse branches, which are unramified on $\Omega$ even
+at any further zeros of $t^h-c$. Continuation along the reverse
+path is its inverse. Thus a nonzero difference of two branches of
+$P(z)=t$ lies in $E\cap E_\rho$. Both spans, and hence their
+intersection, are stable under every loop in $\Omega$. All linear
+combinations of germs here have constant complex coefficients.
+
+Choose a local determination $Z=t^{1/r}$ at this point and put
+$f(Z)=T(Z)-\beta$. Write $\mu_k$ for the group of $k$th roots of
+unity. The branches of $P(z)=t$ are $z_\omega=f(\omega Z)$,
+$\omega\in\mu_r$. After lifting to the $Z$-plane, the finitely
+many series for these and the rotated branches converge on a
+common exterior domain $|Z|>R_0$. An equality of germs at the chosen
+lift of $t_*$ holds on that domain by the identity theorem, so
+their Laurent coefficients may be compared.
+
+Continuation $M$ along the positively oriented
+circle of radius $|t_*|$ sends $z_\omega$ to $z_{\zeta\omega}$,
+where $\zeta=\exp(2\pi i/r)$. This circle lies in $\Omega$. Hence
+the projection onto Laurent powers congruent to $1$ modulo $r$,
+\[
+  \Pi_1=\frac1r\sum_{m=0}^{r-1}\zeta^{-m}M^m,\qquad
+  \Pi_1 z_\omega=\omega g,\qquad
+  g=\frac1r\sum_{\nu\in\mu_r}\nu^{-1}z_\nu ,
+\]
+preserves the intersection. The common difference projects to
+$(\omega_1-\omega_2)g$ for distinct labels $\omega_1,\omega_2$.
+As $[Z]g=1$, this gives $0\ne g\in E\cap E_\rho$.
+
+For any loop in $\Omega$ inducing the permutation $\pi$ of the
+labels, compare the convergent expansions in the original choice
+of $Z$ at $t_*$. The continued germ $\pi g$ satisfies
+\[
+ [Z](\pi g)=\frac1r\sum_{\nu\in\mu_r}\frac{\pi(\nu)}{\nu},
+ \qquad
+ 1-\Re\bigl([Z](\pi g)\bigr)
+     =\frac1{2r}\sum_{\nu\in\mu_r}|\pi(\nu)-\nu|^2 .
+\]
+Thus every nonidentity permutation moves $g$. If
+$v'\in V\setminus\rho^{-1}V$, join $t_*$ in $\Omega$ to a small
+circle enclosing only $v'$ among the two sets of punctures, traverse
+the circle once and return along the same path. This loop acts
+nontrivially on the original branches and fixes every rotated
+branch, contradicting $g\in E_\rho$. We obtain
+$V\subseteq\rho^{-1}V$, hence equality by cardinality.
+
+Now the same generating loops can be used for both collections.
+For each $v'\in V$ the nonzero difference $\sigma_{v'}g-g$
+generates the one-dimensional image of $\sigma_{v'}-1$ on $E$.
+These differences lie in $E_\rho$, so \eqref{edge-span} gives
+$E\subseteq E_\rho$. Continuation from $t_*$ to $\rho t_*$
+identifies the original branch spaces at these two regular points.
+Precomposition with $t\mapsto\rho t$ then carries the latter space
+isomorphically onto $E_\rho$. Thus $E=E_\rho$.
+
+Fix $v_0\in V$. Every $w/v_0$ with $w\in V$ preserves $V$, and
+every rotation preserving $V$ is determined by its image of $v_0$.
+The group of these rotations therefore has order $s$ and lies in
+$\mu_h$. In particular $s\mid h$, and we have proved
+\begin{equation}\label{rotation}
+                  V=v_0\mu_s,\qquad E_\rho=E\quad(\rho\in\mu_s).
+\end{equation}
+
+\paragraph{Counting exponents.}
+Return to infinity and write $f(Z)=T(Z)-\beta$, $t=Z^r$.
+The branches are $f(\omega Z)$, $\omega^r=1$. To count the occupied
+classes modulo $r$, observe that $\dim E$ equals their number.
+Indeed, averaging $\omega^{-a}f(\omega Z)$ over $\omega^r=1$ extracts
+a series $f_a$ containing exactly the terms in class $a$.
+Conversely $f(\omega Z)=\sum_{a=0}^{r-1}\omega^a f_a(Z)$, and the
+nonzero $f_a$ have disjoint supports. For a primitive $rs$th root $\xi$, the series $f(\xi Z)$
+solves $P(f(\xi Z))=\xi^r t$. Since $\xi^r\in\mu_s$,
+\eqref{rotation} gives $f(\xi Z)=\sum_{\omega\in\mu_r}d_\omega
+f(\omega Z)$ with $d_\omega\in\C$. At any occupied exponent $j$,
+coefficient comparison gives $\xi^j=\sum_\omega d_\omega\omega^j$.
+The right side depends only on $j\bmod r$. Thus each occupied
+class modulo $r$ is confined to one class modulo $rs$.
+
+The interval $(1-rh,1]$ contains exactly $h$ exponents of $f$,
+by the return at $h$ and the absence of powers in $r\Z$. At most
+$s$ residue classes modulo $rs$ occur, each with room for exactly
+$h/s$ integers in this interval. Consequently $h\le(\dim E)h/s\le h$, so
+$\dim E=s$ and all these places are occupied. If $h>s$, then
+$(1-rs,1]$ has $s$ exponents and $1-rs$ itself is present, since
+it is inside the longer interval and congruent to $1$ modulo $rs$.
+This would give a return at $s$, contradicting minimality.
+Hence $h=s$.
+\end{proof}
+
+\paragraph{Finite test.}
+One can obtain $s$ as the degree of the squarefree part in $t$ of
+$\operatorname{Res}_z(U'(z),U(z)-t)$, since its roots are precisely
+the finite critical values. Expand $T(Z)$ down to $Z^{1-rs}$ and
+test for a nonzero coefficient there and exactly $s$ larger
+exponents outside $r\Z$. The test reaches negative powers
+down to $Z^{-(rs-1)}$, with $rs-1\le r(r-1)-1$. Equivalently,
+for $y=uT(1/u)$ compute through $u^{rs}$ inclusive. This is a
+finite algebraic criterion over $\C$ and an algorithm whenever
+field operations and equality tests are effective on the input
+coefficients. The number of critical values alone does not assert
+existence, as the degree-five example in Section~2 shows.
+
+Even simplicity and a regular polygon of critical values do not
+suffice. For $U=T^4+3T^2+T+3/2$ the discriminant of $U-t$ is
+$729-256t^3$, so $s=3$ and all three critical points are simple.
+The inverse starts with
+\[
+     Z-\frac34 Z^{-1}-\frac14 Z^{-2}-\frac3{32}Z^{-3}+O(Z^{-4}).
+\]
+These coefficients follow by cancelling the powers $Z^2,Z,1$
+in $U(T(Z))-Z^4$. Thus $j_4=-3$ instead of $-11$, ruling out
+a positive return by Theorem~\ref{count}. In fact the target term
+itself is present. For $y=uT(1/u)$, the identity
+$y^4+3u^2 y^2+u^3y+3u^4/2=1$ determines successive coefficients
+of $y$ with multiplier $4$. It gives
+$[Z^{-11}]T(Z)=[u^{12}]y=-6391/65536$. Counting the preceding
+terms in the test is essential.
+
+\section{Distinct critical values}\label{sec:distinct}
+
+The preceding results also give a converse to the monomial cycle
+for a class of polynomial maps. Throughout this section $r\ge3$.
+
+\begin{theorem}\label{distinct}
+Assume that $U$ takes distinct values at distinct finite critical
+points. The inverse has a positive return if and only if
+\[
+ U(T)=(T-\beta)^r+\gamma\quad(\gamma\ne0)
+ \qquad\text{or}\qquad
+ U(T)=(T-\beta)^r+a(T-\beta)\quad(a\ne0).
+\]
+The respective least return times are $1$ and $r-1$.
+\end{theorem}
+
+\begin{proof}
+Translation in $T$ changes the inverse only by a constant. The
+converse follows from Theorem~\ref{classify} and
+Proposition~\ref{cycle}. For the second form the critical points
+satisfy $(T-\beta)^{r-1}=-a/r$ and their values are
+$a(1-1/r)(T-\beta)$, so the stated hypothesis holds.
+
+Suppose there is a positive return. A single critical value gives
+the power case. Otherwise Proposition~\ref{crit} gives simple
+critical points and the hypothesis gives $s=r-1$. Use the
+notation of Theorem~\ref{count}. All nonidentity generators around
+critical values are now individual transpositions. The connected
+graph argument gives the full symmetric group, since swaps along
+a path generate the swap of its endpoints.
+
+For any $v,w\in V$ fix $\rho=w/v$. By \eqref{rotation} the branches
+$z_i$ of $P(z)=t$ and $y_i$ of $P(y)=\rho t$ have the same branch
+locus in the finite plane and span the same space of germs. The only constant linear
+relations among the $z_i$ are multiples of $\sum_i z_i=0$.
+Indeed a transposition applied to a relation and subtracted from
+it gives $(a_i-a_j)(z_i-z_j)=0$ for the two corresponding
+coefficients. Hence every $y_i$, in particular $y_1$, has a unique
+representation
+\[
+                       y_1=\sum_{j=1}^r a_j z_j,\qquad \sum_j a_j=0.
+\]
+A loop in $\C\setminus V$ sending $z_j$ to $z_{\pi(j)}$ carries
+$y_1$ to a germ with normalized coefficients $(a_{\pi^{-1}(j)})_j$.
+Every $\pi\in S_r$ occurs. By uniqueness, distinct tuples give
+distinct germs. The orbit of $y_1$ has size $r$ by connectedness of
+the rotated covering, so its tuple has exactly $r$ permutations.
+No identification of the two actions on the branch labels is needed.
+
+There must be one exceptional coefficient and $r-1$ equal ones.
+Indeed a coefficient of multiplicity $k$ with $2\le k\le r-2$
+would allow at least $\binom rk>r$ permutations. If all entries
+are distinct there are $r!>r$, and if all coincide there is only
+one. Thus centering gives $y_1=\lambda z_j$ for some $j$ with
+$\lambda\ne0$. It follows that
+$P(\lambda z)=\rho P(z)$ identically, since it holds on a
+nonconstant branch. Taking $w\ne v$ forces $P(0)=0$.
+Squarefreeness from Proposition~\ref{crit} gives $P'(0)\ne0$,
+so $\lambda=\rho$ for each rotation. Monicity gives
+$\rho^{r-1}=1$. For fixed $v$ the $r-1$ possible $w$ give all
+$(r-1)$st roots of unity. Hence every exponent present in $P$ is
+$1$ modulo $r-1$. This proves $P=z^r+az$ with $a\ne0$.
+\end{proof}
+
+\section{The complete list of positive returns}\label{sec:all}
+
+The remaining issue is whether several simple critical points can
+have the same value when the inverse returns and $s\ge3$.
+We use the local permutations for a specific system of radial
+loops based at the origin and carried into one another by rotation.
+The shape of a transposition tree can depend on the choice of loops.
+For a given pair of colours all nontrivial cycles of the product
+for our loops have equal length.
+Cycling the colours preserves this length, even though the rotation
+need not permute the vertices.
+
+\begin{lemma}\label{coloured-tree}
+Let the edges of a finite tree have $s\ge3$ colours, each used
+at least once. Assume that incident edges have different colours.
+For each colour $a$, let $\sigma_a$
+interchange the endpoints of every edge of that colour and fix all
+other vertices. Suppose that
+\begin{enumerate}
+\item for each pair of different colours $a,b$, all nontrivial
+cycles of $\sigma_a\sigma_b$ have the same length $m_{ab}$,
+\item an $s$-cycle $\tau$ on the colours satisfies
+$m_{\tau(a),\tau(b)}=m_{ab}$ for every pair.
+\end{enumerate}
+Then the tree is a star with one edge of each colour.
+\end{lemma}
+
+\begin{proof}
+The subgraph formed by any two colours is a disjoint union of
+alternating paths and isolated vertices. A path on $k\ge2$ vertices
+gives one $k$-cycle of the product. Indeed, the product of the edge
+transpositions of a tree in any order is a full cycle. To see this,
+remove a leaf $x$ with neighbour $y$. Write the product as
+$A(x\,y)B=(x\,A(y))AB$, where $A$ and $B$ fix $x$. By induction
+$AB$ is a full cycle on the other vertices, and the extra
+transposition inserts $x$ into that cycle. The case of one edge
+starts the induction.
+
+Join two colours when edges of those colours meet somewhere.
+The resulting graph on the colours is connected, since the tree
+is connected. Adjacency is equivalent to $m_{ab}\ge3$. Moreover,
+if $a,b$ are adjacent then every edge of colour $a$ meets some edge
+of colour $b$. Otherwise a single edge would be a component on two
+vertices for this pair.
+
+Take a longest path and let $u$ be its first vertex after its initial
+leaf. All neighbours of $u$ except possibly the next vertex on the
+path are leaves, since a longer initial segment would contradict
+maximality. Let $a$ be the colour of the initial edge. Every neighbour
+of $a$ in the graph on colours must occur at $u$, because the other
+endpoint of this edge is a leaf. Thus these neighbouring colours
+are pairwise adjacent. The same property holds at every colour by
+the transitive symmetry $\tau$. A connected graph with this property
+is complete, since a shortest path of length at least two could be
+shortened at its first interior vertex.
+
+It follows that $u$ is incident to all $s$ colours, at least $s-1$
+of them leading to leaves. Any two of those leaf edges form a whole
+two-colour component on three vertices. For any given pair of
+colours, a power of $\tau$ takes both into the set of leaf colours
+at $u$. At most two of the $s$ powers can hit an exceptional colour.
+Thus every $m_{ab}=3$. If a neighbour of $u$ had a further edge,
+its colour and the colour of the edge back to $u$ would form a path
+of at least three edges, since both colours occur at $u$. This is
+impossible. All neighbours of $u$ are leaves, as required.
+\end{proof}
+
+\begin{theorem}\label{no-repeats}
+Under the hypotheses of Section~1, suppose that
+the inverse has a positive return and that the number $s$ of
+distinct finite critical values is at least three. Then $s=r-1$.
+In particular distinct finite critical points have distinct values.
+\end{theorem}
+
+\begin{proof}
+Use $P(z)=U(z+\beta)$ and the set $V$ of finite critical values.
+By Proposition~\ref{crit} and \eqref{rotation}, all $r-1$ critical
+points are simple, $V=v_0\mu_s$ for some $v_0\ne0$, and for a
+primitive $s$th root $\rho$ the branches of $P(z)=t$ and $P(y)=\rho t$
+span the same complex vector space of analytic germs at the large
+regular base point. Both covers have the same finite branch locus
+$V$. Continuing the two spaces along the same path to $0$ preserves
+their equality. At $0$ write $E$ for this common space. The invertible
+map $R\colon q(t)\mapsto q(\rho t)$ preserves $E$, since it takes
+the first family of germs to the second.
+
+For each $v\in V$ take a based loop $\gamma_v$ along the radius
+from $0$ towards $v$, once positively round a small circle about
+$v$, and back along the radius. Choose the same sufficiently small
+radius for the circles, so they are disjoint and avoid the other
+radial segments. These loops generate the fundamental group of
+$\C\setminus V$. Indeed, cutting along the rays $\{av:a\ge1\}$
+leaves a domain star-shaped about $0$. A loop transverse to these
+rays splits, by paths back to $0$ in the cut domain, into loops
+crossing just one ray once. Sliding that crossing towards the
+corresponding endpoint gives $\gamma_v$ or its inverse.
+Our choice of loops ensures $\gamma_{\rho v}=\rho\gamma_v$.
+Let $S_v$ denote continuation on $E$ along $\gamma_v$. Uniqueness
+of analytic continuation gives
+\[
+                        S_v R=R S_{\rho v}.
+\]
+This relation holds on the space of germs. It makes no assertion
+that $R$ permutes the original branches.
+
+Label the $r$ distinct germs of $P(z)=t$ at $0$. The permutation
+$\sigma_v$ induced by $S_v$ is a product of disjoint transpositions,
+one per critical point above $v$. Draw their edges with colour $v$.
+The graph is connected by transitivity of the covering, since the
+preimage of the punctured plane is a plane minus finitely many points.
+There are $r-1$ edges counted with multiplicity, so the graph is a
+tree. The colouring is proper. The action of the monodromy group
+on $E$ is faithful because the distinct germs span $E$ and a
+nonidentity permutation moves at least one of them.
+
+The local difference calculation in Section~\ref{sec:count},
+transported along these radii, gives
+$\operatorname{rank}(S_v-I)=1$ for every $v$. Indeed all differences
+from the colliding pairs over $v$ are proportional, and any such
+difference is nonzero. Each $S_v$ is an involution and has determinant
+$-1$. For $v\ne w$, put $D=S_v S_w$. Since
+$D-I=S_v(S_w-I)+(S_v-I)$, we have
+\[
+   \operatorname{rank}(D-I)\le2,\qquad \det D=1 .
+\]
+The operator $D$ has finite order, so is diagonalizable over $\C$.
+It is nonidentity since the two permutations use distinct nonempty
+sets of tree edges. Consequently its two eigenvalues different from
+$1$, counted with multiplicity, are $\lambda,\lambda^{-1}$ for a
+root of unity $\lambda\ne1$. Both have order $m=\operatorname{ord}D$,
+including the case $\lambda=-1$. A vector moved by $D$ has a
+nonzero component in at least one of these eigenspaces, so its
+orbit has length $m$. In particular every nontrivial cycle on
+the original branch germs has this length. Conjugation by $R$ gives
+$m_{\rho v,\rho w}=m_{v,w}$. Both hypotheses of Lemma~\ref{coloured-tree} hold.
+The tree has exactly $s$ edges, whence $r-1=s$.
+\end{proof}
+
+\begin{corollary}\label{full-list}
+Under the normalization of Section~1 a positive return of the
+inverse occurs exactly for the union of the following families,
+with monic leading term in each case.
+\begin{enumerate}
+\item $(T-b)^r+c$, $c\ne0$, of least return time one.
+\item $A\mathcal T_r(BT+C)$, $AB\ne0$, $r\ge3$, of least return
+time two.
+\item $(T-b)^r+a(T-b)$, $a\ne0$, $r\ge4$, of least return time $r-1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For $s=1,2$ apply Theorems~\ref{count} and~\ref{classify}.
+For $s\ge3$ we have $r=s+1\ge4$ by Theorem~\ref{no-repeats}.
+Theorem~\ref{distinct} applies, and its power case is excluded.
+Conversely the return times follow from Theorem~\ref{classify}
+and Proposition~\ref{cycle}. Translation of the variable changes
+the inverse only by a constant. In degree three the last formula
+would have least time two and is already covered by the second
+family.
+\end{proof}
+
+\section{A hit at step one and a rational map}
+There is a concrete interpretation of a hit at $k=1$. Write
+$b=j_1(Q)>0$ and first subtract powers of $U$ from $Q$ so that
+$\deg Q=b$. In particular $r\nmid b$.
+
+\begin{proposition}\label{map}
+We have $1\in\calS_Q$ if and only if there exists a unique
+$Q_0\in Q+\C[U]$ of degree $b$ satisfying
+\begin{equation}\label{w}
+ U Q_0'-(b/r)U' Q_0=c,\qquad c\in\C^\times .
+\end{equation}
+Equivalently, the coset contains a degree-$b$ representative $Q_0$
+for which the rational function
+\[
+ H(T)=\frac{Q_0(T)^r}{\lc(Q_0)^r U(T)^b}
+\]
+has ramification index $b+r-1$ at infinity.
+For this representative the only possible critical values of $H$
+are $0,1,\infty$.
+\end{proposition}
+\begin{proof}
+A hit gives $\mathcal L_b Q=cT+G(U)$ and hence the left side
+of \eqref{w} for $Q$ equals $c+U'G'(U)$. Replacing $Q$ by
+$Q+S(U)$ changes the result by
+$U'(tS'(t)-(b/r)S(t))$ at $t=U$. The map on $S$ is invertible
+on polynomials, with multipliers $m-b/r$ in degree $m$.
+Moreover the left side for $Q$ has degree less than $b+r-1$
+by cancellation of the leading terms. Thus $\deg G'(U)<b$
+if $G'\ne0$. Solving $tS'-(b/r)S=-G'$ gives a correction $S(U)$
+of degree less than $b$. If two representatives satisfy \eqref{w},
+the difference of their right sides is divisible by the nonconstant
+$U'$. It must be zero, so invertibility gives the same representative.
+Conversely \eqref{w} makes $\mathcal L_b Q_0$ linear with
+nonzero slope. The support outside $r\Z$ is unaffected by the
+change of representative, proving the equivalence.
+
+For any representative of degree $b$, let $W$ denote the left
+side of \eqref{w}. It cannot vanish identically, since then
+$H$ would be constant and $Q_0^r$ would be proportional to
+$U^b$, contradicting the gcd condition and $r\nmid b$.
+Direct differentiation gives
+\[
+ H'=\frac{r Q_0^{r-1} W}{\lc(Q_0)^r U^{b+1}} .
+\]
+Since $H(\infty)=1$, the leading nonconstant term $aT^{-m}$ of
+$H$ contributes $-maT^{-m-1}$ to $H'$. Thus
+\[
+ e_\infty(H)=\ord_\infty(H-1)=\ord_\infty H'-1
+            =b+r-1-\deg W.
+\]
+Here $\ord_\infty(A/B)=\deg B-\deg A$. Thus the stated index
+occurs precisely for a nonzero constant $W$.
+In this case $U,Q_0$ have no common root or multiple root, as either
+would force $W$ to vanish there. Away from their zeros and infinity
+the derivative cannot vanish. This proves the final assertion.
+\end{proof}
+
+\paragraph{Degree of the difference.}
+For the selected representative put $A=(Q_0/\lc(Q_0))^r$ and
+$B=U^b$. They are coprime of degree $br$, with $b$ and $r$ distinct
+roots respectively. Since $H-1=(A-B)/B$, the hit gives
+\[
+ \deg(A-B)=br-(b+r-1)=(b-1)(r-1).
+\]
+This is the Davenport--Zannier equality for these multiplicities
+\cite[Definition~1.1 and Corollary~2.3]{PZ}. The usual normalization
+$A/(A-B)$ differs from $H$ by the target transformation $z/(z-1)$.
+
+For $U=T^r+aT$ with $a\ne0$ and $Q=T^{r-1}$,
+Proposition~\ref{cycle} gives
+a hit at step one. Substitution into \eqref{w} gives
+$Q_0=T^{r-1}+a(r-1)/r$ and $c=-(a(r-1)/r)^2$.
+For instance $U=T^3-3T=2\mathcal T_3(T/2)$ gives $Q_0=T^2-2$,
+$c=-4$ and $\calS_{Q_0}=1+2\Z_{\ge0}$. The normalized map
+$(T^2-2)^3/(T^3-3T)^2$ has index four at infinity.
+
+The choice of representative matters. For $U=T^2+1$ and $Q=T+1$,
+$Q_0=T$ works. Using $Q$ instead gives $W=1-T$ and a critical value
+$2$ at $T=1$. Conversely, the restriction on critical values alone
+cannot guarantee a hit. For $U=T^r+1$, $Q=T^{r+1}$, the function
+$(T^r/(T^r+1))^{r+1}$ branches only over $0,1,\infty$, but its index
+at infinity is $r$ instead of $2r$. The binomial expansion in
+Section~1 rules out all hits.
+
+\paragraph{Scope.}
+Corollary~\ref{full-list} concerns positive returns of the inverse.
+By Theorem~\ref{law}, two hits for any $Q$ force $U$ into this
+list. A single positive hit need not do so. For example, take
+\[
+ U=T^5+15T^3+15T^2+45T+90,\qquad Q=T^3+9T+9 .
+\]
+Direct expansion gives $5UQ'-3U'Q=2835$, which also implies that
+$U$ is squarefree. Proposition~\ref{map} gives a hit at step one.
+The vanishing fourth-degree coefficient means that $U$ is already
+centred. In degree five every centred member of the three families
+has zero quadratic coefficient. Thus this $U$ admits no positive
+return, and Theorem~\ref{law} gives $\calS_Q=\{1\}$.
+
+\section*{AI-use disclosure}
+This manuscript was primarily generated with the assistance of AI. Independent human verification is not claimed.
+
+\begin{thebibliography}{BCH}
+\small\raggedright
+\bibitem[BCG]{BCG}
+I. Bauer, F. Catanese and F. Grunewald,
+\emph{Chebycheff and Belyi polynomials, dessins d'enfants, Beauville
+surfaces and group theory}, \href{https://arxiv.org/abs/math/0605258}{arXiv:math/0605258}.
+\bibitem[BCH]{BCH}
+J. P. Bell, S. Chen and E. Hossain,
+\emph{Rational dynamical systems, $S$-units, and $D$-finite power series},
+\href{https://arxiv.org/abs/2005.04281}{arXiv:2005.04281}.
+\bibitem[D]{Dutter}
+S. Dutter, \emph{Gaps in Taylor series of algebraic functions},
+\href{https://doi.org/10.1017/S0004972715000040}{Bull. Aust. Math. Soc.
+91 (2015), 412--418}.
+\bibitem[PM]{PM}
+F. Pakovich and M. Muzychuk, \emph{Solution of the polynomial moment
+problem}, \href{https://arxiv.org/abs/0710.4085}{arXiv:0710.4085}.
+\bibitem[PZ]{PZ}
+F. Pakovich and A. Zvonkin,
+\emph{Minimum degree of the difference of two polynomials over
+$\mathbb Q$, and weighted plane trees},
+\href{https://arxiv.org/abs/1306.4141}{arXiv:1306.4141}.
+\end{thebibliography}
+\end{document}
